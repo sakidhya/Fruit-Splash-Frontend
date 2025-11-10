@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Splash - Home</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="auth-helper.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Fruit<span>Splash</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <div class="cart-icon">
+        <a href="cart.html">
+          <i class="fa-solid fa-cart-shopping" ></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="auth-helper.js"></script>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Fresh, <span>Healthy</span> & Natural Juices</h1>
+      <p>Drink the goodness of nature — 100% pure and organic juices, crafted fresh daily.</p>
+      <button onclick="window.location.href='menu.html'">Explore Menu</button>
+    </div>
+  </header>
+
+  <!-- Popular Juices Section -->
+  <section class="popular-juices">
+    <div class="container">
+      <h2>Popular Juices</h2>
+      <p class="subtitle">Our best-selling fresh & healthy juices</p>
+
+      <div class="juice-grid">
+        <div class="juice-card">
+          <img src="./images/mango-juice img.jpg" alt="Mango Bliss">
+          <div class="juice-info">
+            <h3>Mango Bliss</h3>
+            <p>Sweet and creamy tropical delight.</p>
+            <span class="price">₹35</span>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="juice-card">
+          <img src="./images/strawberry spark.webp" alt="Strawberry Spark">
+          <div class="juice-info">
+            <h3>Strawberry Spark</h3>
+            <p>Refreshing berry mix with tangy flavor.</p>
+            <span class="price">₹60</span>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="juice-card">
+          <img src="./images/green detox.jfif" alt="Green Detox">
+          <div class="juice-info">
+            <h3>Green Detox</h3>
+            <p>Spinach, cucumber, and apple mix for cleansing.</p>
+            <span class="price">₹35</span>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-more-btn">
+        <button onclick="window.location.href='menu.html'">View More →</button>
+      </div>
+    </div>
+  </section>
+   <!-- Why Choose Us Section -->
+  <section class="why-choose">
+    <h2>Why Choose <span>Fruit Splash?</span></h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <img src="./images/fresh-icon.jpg" alt="Fresh">
+        <h3>100% Fresh</h3>
+        <p>We handpick fruits daily to ensure every sip is fresh and bursting with flavor.</p>
+      </div>
+      <div class="why-item">
+        <img src="./images/organic-icon.png" alt="Organic">
+        <h3>Organic & Natural</h3>
+        <p>No preservatives, no artificial color — only real fruit goodness in every glass.</p>
+      </div>
+      <div class="why-item">
+        <img src="./images/fast delivery.jpg" alt="Delivery">
+        <h3>Fast Delivery</h3>
+        <p>Get your juice delivered fresh to your door within minutes of your order.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Customer Reviews -->
+  <section class="reviews">
+    <h2>What Our Customers Say </h2>
+    <div class="review-grid">
+      <div class="review-card">
+        <p>“Absolutely love their Mango Bliss! It’s pure heaven in a glass.”</p>
+        <h4>- Priya M.</h4>
+      </div>
+      <div class="review-card">
+        <p>“Refreshing and healthy — my go-to drink after workouts.”</p>
+        <h4>- Arjun S.</h4>
+      </div>
+      <div class="review-card">
+        <p>“Their Strawberry Spark is the best! You can really taste the freshness.”</p>
+        <h4>- Kavya R.</h4>
+      </div>
+    </div>
+  </section>
+ <!-- Newsletter Subscribe -->
+  <section class="subscribe">
+    <h2>Stay Refreshed, Stay Updated</h2>
+    <p>Join our community for exclusive offers and new flavors!</p>
+    <form class="subscribe-form">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h3>Fruit Splash</h3>
+        <p>Pure. Organic. Natural. We serve freshness in every sip.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: info@fruitsplash.com</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Fruit Splash. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

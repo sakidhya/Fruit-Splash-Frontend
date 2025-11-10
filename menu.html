@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Fruit Splash</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Fruit<span>Splash</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+
+      <li class="cart-icon">
+        <a href="cart.html">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </a>
+      </li>
+
+
+    </div>
+  </nav>
+
+  <script src="auth-helper.js"></script>
+
+  <!-- Hero -->
+  <section class="menu-hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Our Juicy Menu</h1>
+      <p>Freshly pressed, locally sourced, and 100% delicious!</p>
+    </div>
+  </section>
+
+  <!-- Search Bar -->
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search for your favorite juice..." />
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu-grid" id="menuList">
+
+    <div class="menu-item">
+      <img src="./images/mango-juice img.jpg" alt="Mango Juice">
+      <h3>Mango Delight</h3>
+      <p>Rich, sweet, and tropical.</p>
+      <span class="price">₹120</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/orange juice-img.jpg" alt="Orange Juice">
+      <h3>Orange Juice</h3>
+      <p>Pure vitamin C boost with tangy freshness.</p>
+      <span class="price">₹30</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/apple juice-img.jpg" alt="Apple Juice">
+      <h3>Apple Juice</h3>
+      <p>Crisp, natural sweetness in every sip.</p>
+      <span class="price">₹60</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/watermelon.webp" alt="Watermelon Juice">
+      <h3>Watermelon Wave</h3>
+      <p>Refreshing and hydrating summer favorite.</p>
+      <span class="price">₹30</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/pineapple.jfif" alt="Pineapple Juice">
+      <h3>Pineapple Punch</h3>
+      <p>Tropical sweetness with a tangy twist.</p>
+      <span class="price">₹40</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/grape.jfif" alt="Grape Juice">
+      <h3>Grape Burst</h3>
+      <p>Juicy, rich, and full of antioxidants.</p>
+      <span class="price">₹40</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <!-- More Fresh Juices -->
+    <div class="menu-item">
+      <img src="./images/strawberry spark.webp" alt="Strawberry Juice">
+      <h3>Strawberry Splash</h3>
+      <p>Sweet, tangy, and made fresh every day.</p>
+      <span class="price">₹50</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/pomegranate-juice-img.jpg" alt="Pomegranate Juice">
+      <h3>Pomegranate Power</h3>
+      <p>Full of antioxidants and natural energy.</p>
+      <span class="price">₹60</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/lemon.jfif" alt="Lemon Juice">
+      <h3>Lemon Juice</h3>
+      <p>Freshly squeezed with a tangy punch.</p>
+      <span class="price">₹20</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/mixd fruit.jfif" alt="Mixed Fruit Juice">
+      <h3>Mixed Fruit Juice</h3>
+      <p>A blend of our best fruits — refreshing and colorful!</p>
+      <span class="price">₹50</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+    <div class="menu-item">
+      <img src="./images/strawberry spark.webp" alt="Strawberry Spark">
+
+      <h3>Strawberry Spark</h3>
+      <p>Refreshing berry mix with tangy flavor.</p>
+      <span class="price">₹50</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+    </div>
+
+    <div class="menu-item">
+      <img src="./images/green detox.jfif" alt="Green Detox">
+
+      <h3>Green Detox</h3>
+      <p>Spinach, cucumber, and apple mix for cleansing.</p>
+      <span class="price">₹35</span>
+      <button class="add-btn">Add to Cart</button>
+    </div>
+    </div>
+    </div>
+
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h3>Fruit Splash</h3>
+        <p>Pure. Organic. Natural. We serve freshness in every sip.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: info@fruitsplash.com</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Fruit Splash. All Rights Reserved.</p>
+  </footer>
+  <script>
+    // Load cart data
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Update cart number in navbar
+    function updateCartCount() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalItems;
+    }
+    updateCartCount();
+
+    // Add to cart button click
+    document.querySelectorAll(".menu-item").forEach(item => {
+      const btn = item.querySelector(".add-btn");
+      btn.addEventListener("click", () => {
+        const name = item.querySelector("h3").textContent;
+        const price = parseFloat(item.querySelector("span").textContent.replace("₹", ""));
+        const img = item.querySelector("img").src;
+
+        // Check if item already exists
+        const existing = cart.find(p => p.name === name);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ name, price, img, qty: 1 });
+        }
+
+        // Save and update display
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        alert(`${name} added to cart!`);
+      });
+    });
+  </script>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>

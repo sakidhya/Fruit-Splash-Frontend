@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart | Fruit Splash</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { background: #f8fff6; }
+    .cart-container {
+      max-width: 1000px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e0f0e0;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    .cart-header h2 {
+      color: #2f8f2f;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 80px 2fr 1fr 1fr auto;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .cart-item img {
+      width: 80px; height: 80px;
+      object-fit: cover; border-radius: 10px;
+    }
+    .cart-item h3 { color: #333; font-size: 1.1rem; }
+    .cart-item p { color: #666; }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-control button {
+      width: 25px; height: 25px;
+      border: none;
+      background: #4caf50;
+      color: white;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .qty-control button:hover { background: #3c8c3c; }
+    .remove-btn {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .remove-btn:hover { background: #e63939; }
+    .total-section {
+      text-align: right;
+      padding-top: 20px;
+    }
+    .total-section h3 {
+      color: #2f8f2f;
+      margin-bottom: 15px;
+    }
+    .checkout-btn {
+      background: #2f8f2f;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .checkout-btn:hover { background: #3b9b3b; }
+    .empty {
+      text-align: center;
+      color: #777;
+      padding: 40px 0;
+    }
+    /* Checkout Form Overlay */
+    .checkout-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .checkout-form {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .checkout-form h3 {
+      color: #2f8f2f;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .form-group textarea {
+      height: 80px;
+      resize: vertical;
+    }
+    .payment-methods {
+      display: flex;
+      gap: 15px;
+      margin: 15px 0;
+    }
+    .payment-method {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .payment-method.selected {
+      border-color: #2f8f2f;
+      background: #f0fff0;
+    }
+    .checkout-form button {
+      width: 100%;
+      padding: 12px;
+      background: #2f8f2f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .checkout-form button:hover {
+      background: #3b9b3b;
+    }
+    .close-checkout {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Fruit<span>Splash</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <li class="cart-icon">
+  <a href="cart.html" >
+    <i class="fa-solid fa-cart-shopping" ></i>
+    <span id="cart-count" class="cart-badge">0</span>
+  </a>
+</li>
+
+    </div>
+  </nav>
+
+  <!-- Cart Section -->
+  <div class="cart-container">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="clearCart" class="remove-btn">Clear All</button>
+    </div>
+
+    <div id="cart-items"></div>
+    <div class="total-section">
+      <h3>Total: <span id="cart-total-amount">₹0</span></h3>
+      <button onclick="handlePlaceOrder()" class="checkout-btn">Place Order</button>
+    </div>
+  </div>
+
+  <!-- Checkout Overlay -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-form">
+      <button class="close-checkout" onclick="closeCheckout()">&times;</button>
+      <h3>Complete Your Order</h3>
+      <form id="checkoutForm" onsubmit="handleCheckout(event)">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="mobile">Mobile Number *</label>
+          <input type="tel" id="mobile" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Delivery Address *</label>
+          <textarea id="address" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment Method *</label>
+          <div class="payment-methods">
+            <div class="payment-method" onclick="selectPayment('cod')" id="codMethod">
+              <i class="fas fa-money-bill-wave"></i>
+              <p>Cash on Delivery</p>
+            </div>
+            <div class="payment-method" onclick="selectPayment('online')" id="onlineMethod">
+              <i class="fas fa-credit-card"></i>
+              <p>Online Payment</p>
+            </div>
+          </div>
+          <input type="hidden" id="paymentMethod" required>
+        </div>
+        <button type="submit">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Checkout handling
+    function openCheckout() {
+      // Check if user is logged in
+      const user = getCurrentUser();
+      if (!user) {
+        alert('Please login to place an order');
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Check if cart has items
+      const items = FruitSplashCart.getItems();
+      if (!items || items.length === 0) {
+        alert('Your cart is empty');
+        return;
+      }
+      
+      // Pre-fill name if available
+      if (user.name) {
+        document.getElementById('name').value = user.name;
+      }
+      
+      document.getElementById('checkoutOverlay').style.display = 'flex';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutOverlay').style.display = 'none';
+    }
+
+    function selectPayment(method) {
+      document.getElementById('paymentMethod').value = method;
+      document.querySelectorAll('.payment-method').forEach(el => {
+        el.classList.remove('selected');
+      });
+      document.getElementById(method + 'Method').classList.add('selected');
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        mobile: document.getElementById('mobile').value,
+        address: document.getElementById('address').value,
+        paymentMethod: document.getElementById('paymentMethod').value,
+        items: FruitSplashCart.getItems(),
+        total: document.getElementById('cart-total-amount').textContent,
+        orderDate: new Date().toISOString()
+      };
+
+      // Validate payment method
+      if (!formData.paymentMethod) {
+        alert('Please select a payment method');
+        return;
+      }
+
+      // Store order in localStorage
+      const orders = JSON.parse(localStorage.getItem('fruitsplash_orders') || '[]');
+      formData.orderId = 'ORD' + Date.now(); // Add unique order ID
+      orders.push(formData);
+      localStorage.setItem('fruitsplash_orders', JSON.stringify(orders));
+
+      // Clear cart
+      FruitSplashCart.clear();
+      
+      // Show success and redirect
+      const msg = formData.paymentMethod === 'cod' 
+        ? '🎉 Order placed successfully! You can pay ₹' + formData.total + ' at delivery.'
+        : '🎉 Order placed successfully! Redirecting to payment...';
+      
+      alert(msg);
+      
+      if (formData.paymentMethod === 'online') {
+        // In a real app, redirect to payment gateway
+        alert('This would redirect to payment gateway in production');
+      }
+      
+      window.location.href = 'index.html';
+    }
+
+    // Wire up Place Order button
+    const placeOrderBtn = document.querySelector('.checkout-btn');
+    if (placeOrderBtn) {
+      placeOrderBtn.onclick = openCheckout;
+    }
+
+    // Close overlay on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCheckout();
+    });
+  </script>
+  
+  <!-- Load auth.js first for getCurrentUser -->
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Cart functionality
+    function handlePlaceOrder() {
+      // Check if user is logged in
+      const user = getCurrentUser();
+      if (!user) {
+        alert('Please login to place an order');
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Check if cart has items
+      const items = FruitSplashCart.getItems();
+      if (!items || items.length === 0) {
+        alert('Your cart is empty. Add some items first!');
+        return;
+      }
+
+      // Pre-fill user data if available
+      if (user.name) {
+        document.getElementById('name').value = user.name;
+      }
+
+      // Show checkout form
+      document.getElementById('checkoutOverlay').style.display = 'flex';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutOverlay').style.display = 'none';
+    }
+
+    function selectPayment(method) {
+      document.getElementById('paymentMethod').value = method;
+      document.querySelectorAll('.payment-method').forEach(el => {
+        el.classList.remove('selected');
+      });
+      document.getElementById(method + 'Method').classList.add('selected');
+    }
+
+    function handleCheckout(event) {
+      event.preventDefault();
+
+      // Get payment method
+      const paymentMethod = document.getElementById('paymentMethod').value;
+      if (!paymentMethod) {
+        alert('Please select a payment method');
+        return false;
+      }
+
+      // Get form data
+      const formData = {
+        orderId: 'ORD' + Date.now(),
+        name: document.getElementById('name').value,
+        mobile: document.getElementById('mobile').value,
+        address: document.getElementById('address').value,
+        paymentMethod: paymentMethod,
+        items: FruitSplashCart.getItems(),
+        total: document.getElementById('cart-total-amount').textContent,
+        orderDate: new Date().toISOString()
+      };
+
+      // Save order
+      try {
+        const orders = JSON.parse(localStorage.getItem('fruitsplash_orders') || '[]');
+        orders.push(formData);
+        localStorage.setItem('fruitsplash_orders', JSON.stringify(orders));
+        
+        // Clear cart
+        FruitSplashCart.clear();
+        
+        // Show success message
+        const msg = paymentMethod === 'cod' 
+          ? `🎉 Order placed successfully!\nOrder ID: ${formData.orderId}\nAmount to pay at delivery: ${formData.total}`
+          : '🎉 Order placed successfully! Redirecting to payment...';
+        
+        alert(msg);
+        
+        if (paymentMethod === 'online') {
+          // Simulate payment gateway
+          setTimeout(() => {
+            alert('This would redirect to a payment gateway in production.');
+          }, 500);
+        }
+        
+        // Redirect to home
+        window.location.href = 'index.html';
+      } catch (error) {
+        alert('Something went wrong. Please try again.');
+        console.error('Order error:', error);
+      }
+
+      return false;
+    }
+
+    // Close checkout on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeCheckout();
+    });
+  </script>
+</body>
+</html>
